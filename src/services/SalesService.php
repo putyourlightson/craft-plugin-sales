@@ -262,7 +262,7 @@ class SalesService extends Component
         }
 
         try {
-            $response = $client->get('https://api.exchangerate.host/latest?base=USD');
+            $response = $client->get('https://allratestoday.com/api/compat/exchangerate-host/latest?base=USD');
         } catch (GuzzleException $exception) {
             PluginSales::$plugin->log($exception->getMessage(), [], Logger::LEVEL_ERROR);
 

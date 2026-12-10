@@ -37,7 +37,7 @@
 
 {{ forms.selectField({
     label: 'Currency'|t('plugin-sales'),
-    instructions: 'The currency to use when displaying sales data (uses [exchangerate.host](https://exchangerate.host/)).'|t('plugin-sales'),
+    instructions: 'The currency to use when displaying sales data (uses European Central Bank rates from [allratestoday.com](https://allratestoday.com/migrate/)).'|t('plugin-sales'),
     name: 'currency',
     options: [
         { value: 'USD', label: 'US dollar'|t('plugin-sales') },
