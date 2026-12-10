@@ -8,9 +8,7 @@ namespace putyourlightson\pluginsales\services;
 use Craft;
 use craft\base\Component;
 use craft\helpers\App;
-use craft\helpers\DateTimeHelper;
 use craft\helpers\Db;
-use DateTime;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use putyourlightson\pluginsales\models\SaleModel;
@@ -22,7 +20,6 @@ use yii\log\Logger;
 use yii\web\ForbiddenHttpException;
 
 /**
- * @property-read float $exchangeRate
  * @property-read null|array $lastRefresh
  * @property-read SaleModel[] $sales
  */
@@ -78,16 +75,6 @@ class SalesService extends Component
             ->one();
 
         return $this->_lastRefresh;
-    }
-
-    /**
-     * Returns exchange rate.
-     */
-    public function getExchangeRate(): float
-    {
-        $lastRefresh = $this->getLastRefresh();
-
-        return $lastRefresh['exchangeRate'] ?? 1;
     }
 
     /**
@@ -216,14 +203,6 @@ class SalesService extends Component
 
         $refreshRecord = new RefreshRecord();
         $refreshRecord->refreshed = $refreshCount;
-        $refreshRecord->currency = PluginSales::$plugin->settings->currency;
-        $refreshRecord->exchangeRate = 1;
-
-        // Get live exchange rate if not USD
-        if (PluginSales::$plugin->settings->currency != 'USD') {
-            $refreshRecord->exchangeRate = $this->_getExchangeRateFromApi($client);
-        }
-
         $refreshRecord->save();
 
         return $refreshCount;
@@ -240,46 +219,6 @@ class SalesService extends Component
         // Reset the auto increment values
         Craft::$app->getDb()->createCommand()->executeResetSequence(SaleRecord::tableName());
         Craft::$app->getDb()->createCommand()->executeResetSequence(PluginRecord::tableName());
-    }
-
-    /**
-     * Returns the exchange rate from the API, at most once per day.
-     */
-    private function _getExchangeRateFromApi(Client $client): float
-    {
-        $lastExchangeRate = 1;
-        $lastRefresh = $this->getLastRefresh();
-
-        if ($lastRefresh !== null) {
-            $lastExchangeRate = $lastRefresh['exchangeRate'];
-
-            $lastRefreshDate = DateTimeHelper::toDateTime($lastRefresh['dateCreated']);
-            $now = new DateTime();
-
-            if ($lastRefreshDate->format('Y-m-d') == $now->format('Y-m-d')) {
-                return $lastExchangeRate;
-            }
-        }
-
-        try {
-            $response = $client->get('https://api.exchangerate.host/latest?base=USD');
-        } catch (GuzzleException $exception) {
-            PluginSales::$plugin->log($exception->getMessage(), [], Logger::LEVEL_ERROR);
-
-            return $lastExchangeRate;
-        }
-
-        $result = json_decode($response->getBody(), true);
-        $rates = $result['rates'] ?? null;
-        $rate = $rates[PluginSales::$plugin->settings->currency] ?? null;
-
-        if ($rate === null) {
-            PluginSales::$plugin->log('Could not find exchange rate for {currency}.', ['currency' => PluginSales::$plugin->settings->currency], Logger::LEVEL_ERROR);
-
-            return $lastExchangeRate;
-        }
-
-        return $rate;
     }
 
     /**

@@ -1,5 +1,11 @@
 # Release Notes for Plugin Sales
 
+## 2.8.8 - 2026-12-10
+
+### Changed
+
+- Removed exchange rate conversion. Plugin sales are now displayed in USD only.
+
 ## 2.8.7 - 2024-06-20
 
 ### Fixed

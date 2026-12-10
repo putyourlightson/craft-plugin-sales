@@ -28,7 +28,7 @@
                     {% else %}
                         You earned a net profit during this period of
                     {% endif %}
-                    <strong id="total" data-value="{{ netAmount }}">
+                    <strong id="total">
                         {{ craft.pluginSales.getFormattedAmount(netAmount) }}
                     </strong>
                 {% else %}
@@ -88,9 +88,8 @@
 
 {% js %}
 
-var locale = '{{ currentSite.language }}';
+    var locale = '{{ currentSite.language }}';
     var currency = '{{ craft.pluginSales.getCurrency() }}';
-    var rate = {{ craft.pluginSales.getExchangeRate() }};
     var palette = {{ craft.pluginSales.getColourPalette()|json_encode|raw }};
 
     {% set origin = '2018-04-01' %}
@@ -146,19 +145,12 @@ var locale = '{{ currentSite.language }}';
         $('.spinner').show();
     });
 
-    function formatCurrency(value, cur = currency) {
+    function formatCurrency(value) {
         return value.toLocaleString(locale, {
             style: 'currency',
-            currency: cur,
+            currency: currency,
             minimumFractionDigits: (value == parseInt(value) ? 0 : 2),
         });
-    }
-
-    var value = parseFloat($('#total').attr('data-value'));
-
-    if (rate != 1) {
-        var originalValue = value / rate;
-        $('#total').after('<span class="info">Converted from <strong>' + formatCurrency(originalValue, 'USD') + '</strong> at an exchange rate of <strong>' + rate + '</strong></span>');
     }
 
 {% endjs %}
