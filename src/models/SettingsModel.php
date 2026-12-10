@@ -26,11 +26,6 @@ class SettingsModel extends Model
     public ?string $organisationId = null;
 
     /**
-     * @var string
-     */
-    public string $currency = 'USD';
-
-    /**
      * @var int
      */
     public int $colours = 10;

@@ -41,9 +41,7 @@ class PluginSalesVariable
      */
     public function getCurrency(): string
     {
-        $lastRefresh = PluginSales::$plugin->sales->getLastRefresh();
-
-        return $lastRefresh['currency'] ?? 'USD';
+        return 'USD';
     }
 
     /**
@@ -55,14 +53,6 @@ class PluginSalesVariable
         $currency = $this->getCurrency();
 
         return $formatter->formatCurrency($amount, $currency);
-    }
-
-    /**
-     * Returns exchange rate
-     */
-    public function getExchangeRate(): float
-    {
-        return PluginSales::$plugin->sales->getExchangeRate();
     }
 
     /**

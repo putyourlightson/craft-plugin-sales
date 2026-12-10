@@ -9,7 +9,7 @@ Beautiful charts and reports of
 *your* Craft CMS plugin sales in the control panel.
 
 - The most relevant charts for quick and insightful overviews.
-- See plugin sales in your currency and filtered by date range.
+- See plugin sales in USD and filter by date range.
 - Export plugin sales in CSV format.
 
 Requires a [Craft Console](https://console.craftcms.com/) account connected to an organisation account.

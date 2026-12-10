@@ -1,5 +1,9 @@
 # Release Notes for Plugin Sales
 
+## 3.2.4 - 2026-12-10
+
+- Removed exchange rate conversion. Plugin sales are now displayed in USD only.
+
 ## 3.2.3 - 2026-08-07
 
 - The default range now begins on the first day of the month 4 years ago.

@@ -110,8 +110,8 @@ class ReportsService extends Component
 
         foreach ($sales as $sale) {
             if ($sale['count'] > 0) {
-                $totals['grossAmount'] = $this->prepareAmount($sale['grossAmount']);
-                $totals['netAmount'] = $this->prepareAmount($sale['netAmount']);
+                $totals['grossAmount'] = (float)$sale['grossAmount'];
+                $totals['netAmount'] = (float)$sale['netAmount'];
             }
         }
 
@@ -132,7 +132,7 @@ class ReportsService extends Component
             ->all();
 
         foreach ($sales as $sale) {
-            $totals[$sale['name']] = $this->prepareAmount($sale['grossAmount']);
+            $totals[$sale['name']] = (float)$sale['grossAmount'];
         }
 
         return $totals;
@@ -152,7 +152,7 @@ class ReportsService extends Component
 
         foreach ($sales as $sale) {
             $key = $sale['renewal'] ? 'renewals' : 'licenses';
-            $totals[$key] = $this->prepareAmount($sale['grossAmount']);
+            $totals[$key] = (float)$sale['grossAmount'];
         }
 
         return $totals;
@@ -193,8 +193,8 @@ class ReportsService extends Component
         $monthlyTotals = $this->getMonthlyTotalsQuery($start, $end)->all();
 
         foreach ($monthlyTotals as $key => $monthlyTotal) {
-            $monthlyTotals[$key]['grossAmount'] = $this->prepareAmount($monthlyTotal['grossAmount']);
-            $monthlyTotals[$key]['netAmount'] = $this->prepareAmount($monthlyTotal['netAmount']);
+            $monthlyTotals[$key]['grossAmount'] = (float)$monthlyTotal['grossAmount'];
+            $monthlyTotals[$key]['netAmount'] = (float)$monthlyTotal['netAmount'];
         }
 
         return $monthlyTotals;
@@ -224,7 +224,7 @@ class ReportsService extends Component
             $key = $sale['name'];
             $currentMonth = new DateTime($sale['year'] . '-' . $sale['month'] . '-1');
 
-            $totals[$key][$currentMonth->format(self::MONTH_FORMAT)] = $this->prepareAmount($sale['grossAmount']);
+            $totals[$key][$currentMonth->format(self::MONTH_FORMAT)] = (float)$sale['grossAmount'];
         }
 
         foreach ($totals as $key => $values) {
@@ -257,7 +257,7 @@ class ReportsService extends Component
             $key = $sale['renewal'] ? 'renewals' : 'licenses';
             $currentMonth = new DateTime($sale['year'] . '-' . $sale['month'] . '-1');
 
-            $totals[$key][$currentMonth->format(self::MONTH_FORMAT)] = $this->prepareAmount($sale['grossAmount']);
+            $totals[$key][$currentMonth->format(self::MONTH_FORMAT)] = (float)$sale['grossAmount'];
         }
 
         foreach ($totals as $key => $values) {
@@ -318,14 +318,6 @@ class ReportsService extends Component
         $this->applyConditions($query, $start, $end);
 
         return $query;
-    }
-
-    /**
-     * Converts and formats an amount.
-     */
-    private function prepareAmount(float|int $value = 0): float
-    {
-        return round($value * PluginSales::$plugin->sales->getExchangeRate(), 2);
     }
 
     /**
