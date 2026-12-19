@@ -1,5 +1,11 @@
 # Release Notes for Plugin Sales
 
+## 2.8.9 - 2026-12-18
+
+### Fixed
+
+- Fixed an issue where refreshing sales could fail when Craft Console returned a null `hasMultipleEditions` value.
+
 ## 2.8.8 - 2026-12-10
 
 ### Changed

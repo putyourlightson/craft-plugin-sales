@@ -233,7 +233,7 @@ class SalesService extends Component
             PluginSales::$plugin->plugins->create(
                 $sale['plugin']['id'],
                 $sale['plugin']['name'],
-                $sale['plugin']['hasMultipleEditions']
+                $sale['plugin']['hasMultipleEditions'] ?? false
             );
 
             /** @var SaleRecord|null $saleRecord */
