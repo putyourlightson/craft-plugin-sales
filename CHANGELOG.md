@@ -1,5 +1,9 @@
 # Release Notes for Plugin Sales
 
+## 3.2.5 - 2026-12-18
+
+- Fixed an issue where refreshing sales could fail when Craft Console returned a null `hasMultipleEditions` value.
+
 ## 3.2.4 - 2026-12-10
 
 - Removed exchange rate conversion. Plugin sales are now displayed in USD only.
